@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Sankar Pathiyeche 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Press+Start+2P&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow: hidden;
+            background: #1a1a2e;
+            min-height: 100vh;
+        }
+
+        /* ==================== SCREEN 1: MINECRAFT GAME ==================== */
+        .game-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 50%, #90EE90 50%, #228B22 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+            transition: all 1s ease;
+            overflow: hidden;
+        }
+
+        .game-screen.hide {
+            opacity: 0;
+            transform: scale(1.5);
+            pointer-events: none;
+        }
+
+        /* Minecraft Style Clouds */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 
+                20px 0 0 white,
+                40px 0 0 white,
+                10px -15px 0 white,
+                30px -15px 0 white,
+                20px -25px 0 white;
+            animation: cloudMove 20s linear infinite;
+        }
+
+        .cloud:nth-child(1) { top: 10%; left: -100px; width: 40px; height: 20px; animation-duration: 25s; }
+        .cloud:nth-child(2) { top: 20%; left: -150px; width: 50px; height: 25px; animation-duration: 30s; animation-delay: 5s; }
+        .cloud:nth-child(3) { top: 5%; left: -80px; width: 35px; height: 18px; animation-duration: 22s; animation-delay: 10s; }
+
+        @keyframes cloudMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Minecraft Ground Blocks */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+        }
+
+        .grass-block {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(180deg, #567d46 0%, #567d46 20%, #8B4513 20%, #8B4513 100%);
+            border: 2px solid rgba(0,0,0,0.2);
+            image-rendering: pixelated;
+            position: relative;
+        }
+
+        .grass-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #4a7c3f 0px,
+                #4a7c3f 5px,
+                #5a9c4f 5px,
+                #5a9c4f 10px
+            );
+        }
+
+        /* Pixelated Sun */
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            box-shadow: 
+                0 0 60px #FFD700,
+                0 0 100px #FFA500;
+            animation: sunPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.9; }
+        }
+
+        /* Minecraft Style Letter */
+        .minecraft-letter {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            animation: letterBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes letterBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .letter-envelope {
+            width: 200px;
+            height: 140px;
+            background: linear-gradient(145deg, #D2691E, #8B4513);
+            border: 6px solid #654321;
+            position: relative;
+            image-rendering: pixelated;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.3),
+                inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .letter-envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid #A0522D;
+        }
+
+        .letter-envelope::after {
+            content: '💌';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            font-size: 50px;
+            filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3));
+        }
+
+        /* Seal */
+        .seal {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #DC143C, #8B0000);
+            border-radius: 50%;
+            border: 4px solid #640000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            color: #FFD700;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+        }
+
+        /* Sender Tag */
+        .sender-tag {
+            font-family: 'Press Start 2P', cursive;
+            color: #2d2d2d;
+            font-size: 14px;
+            background: #f4e4bc;
+            padding: 15px 25px;
+            border: 4px solid #8B4513;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.3);
+            animation: tagGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes tagGlow {
+            from { box-shadow: 5px 5px 0 rgba(0,0,0,0.3); }
+            to { box-shadow: 5px 5px 20px rgba(255,215,0,0.5); }
+        }
+
+        .sender-tag span {
+            color: #DC143C;
+        }
+
+        /* Open Now Text */
+        .open-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            color: #FFD700;
+            text-shadow: 
+                3px 3px 0 #8B0000,
+                -1px -1px 0 #8B0000,
+                1px -1px 0 #8B0000,
+                -1px 1px 0 #8B0000;
+            margin-top: 40px;
+            animation: openTextPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes openTextPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Buttons Container */
+        .buttons-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            position: relative;
+            min-height: 80px;
+            min-width: 350px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Minecraft Style Buttons */
+        .mc-btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            padding: 18px 40px;
+            border: 4px solid #000;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.1s ease;
+            image-rendering: pixelated;
+            text-transform: uppercase;
+        }
+
+        .mc-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(180deg, #5a5 0%, #3a3 100%);
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+            box-shadow: 
+                inset -4px -4px 0 #2a2,
+                inset 4px 4px 0 #6b6,
+                6px 6px 0 rgba(0,0,0,0.4);
+        }
+
+        .yes-btn:hover {
+            background: linear-gradient(180deg, #6b6 0%, #4a4 100%);
+            transform: scale(1.05);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                inset -2px -2px 0 #2a2,
+                inset 2px 2px 0 #6b6,
+                3px 3px 0 rgba(0,0,0,0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(180deg, #c55 0%, #a33 100%);
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+            box-shadow: 
+                inset -4px -4px 0 #822,
+                inset 4px 4px 0 #d77,
+                6px 6px 0 rgba(0,0,0,0.4);
+            transition: all 0.15s ease;
+            z-index: 100;
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(180deg, #d77 0%, #b44 100%);
+        }
+
+        .no-btn.running {
+            position: absolute;
+        }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            animation: particleFall 3s linear infinite;
+        }
+
+        @keyframes particleFall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ==================== SCREEN 2: LETTER ANIMATION ==================== */
+        .letter-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 900;
+            overflow: hidden;
+        }
+
+        .letter-screen.show {
+            display: flex;
+        }
+
+        /* Stars */
+        .stars-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Letter Container */
+        .letter-container {
+            position: relative;
+            z-index: 10;
+            perspective: 1000px;
+        }
+
+        /* Animated Envelope */
+        .animated-envelope {
+            width: 350px;
+            height: 250px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #e8d4b8, #d4c4a8);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #f5e6d3, #e8d4b8);
+            border-radius: 15px;
+            clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(180deg, #d4c4a8, #c4b498);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top center;
+            transition: transform 1s ease;
+            z-index: 5;
+        }
+
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-flap::after {
+            content: '❤️';
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+        }
+
+        /* Letter Paper */
+        .letter-paper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            background: linear-gradient(180deg, #fff9f0, #fff5e6);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .letter-paper.show {
+            opacity: 1;
+            max-height: 600px;
+            transform: translate(-50%, -150%);
+        }
+
+        .letter-paper h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #c44569;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* ==================== SCREEN 3: FULL LETTER ==================== */
+        .full-letter-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: none;
+            z-index: 800;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .full-letter-screen.show {
+            display: block;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Letter Content */
+        .letter-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .letter-icon {
+            font-size: 80px;
+            animation: letterIconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes letterIconPulse {
+            0%, 100% { transform: scale(1) rotate(-5deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff6b9d;
+            margin-top: 20px;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        /* Letter Card */
+        .letter-card {
+            background: linear-gradient(145deg, #fff9f0, #fff5e6);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b9d, #c44569, #ff6b9d);
+        }
+
+        .letter-card::after {
+            content: '💌';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        /* Letter Lines */
+        .letter-line {
+            background: repeating-linear-gradient(
+                transparent,
+                transparent 30px,
+                #e0d5c5 30px,
+                #e0d5c5 31px
+            );
+            padding: 20px 0;
+        }
+
+        .greeting {
+            font-size: 1.4rem;
+            color: #5a4a3a;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .letter-body {
+            font-size: 1.2rem;
+            color: #4a3a2a;
+            line-height: 2.2;
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .highlight-text {
+            color: #c44569;
+            font-weight: 600;
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            text-align: right;
+            border-top: 2px dashed #d4c4a8;
+            padding-top: 30px;
+        }
+
+        .signature-section p {
+            font-size: 1.1rem;
+            color: #5a4a3a;
+            margin-bottom: 10px;
+        }
+
+        .signature-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #c44569;
+        }
+
+        .heart-deco {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            display: inline-block;
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Read Complete Button */
+        .read-complete-btn {
+            display: block;
+            margin: 50px auto;
+            padding: 20px 50px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(145deg, #ff6b9d, #c44569);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .read-complete-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .read-complete-btn:hover::before {
+            left: 100%;
+        }
+
+        .read-complete-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.5);
+        }
+
+        /* ==================== POPUP ==================== */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .popup-overlay.show {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-box {
+            background: linear-gradient(145deg, #fff, #f5f5f5);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            animation: popupEntry 0.5s ease;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        @keyframes popupEntry {
+            from {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .popup-box::before {
+            content: '💕';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            animation: popupHeartBeat 1s ease-in-out infinite;
+        }
+
+        @keyframes popupHeartBeat {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+        }
+
+        .popup-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .popup-message {
+            font-size: 1.3rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .popup-message .whatsapp-icon {
+            color: #25D366;
+            font-weight: bold;
+        }
+
+        .popup-close {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(145deg, #25D366, #128C7E);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .popup-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .letter-envelope {
+                width: 160px;
+                height: 110px;
+            }
+            
+            .sender-tag {
+                font-size: 10px;
+                padding: 10px 15px;
+            }
+            
+            .open-text {
+                font-size: 14px;
+            }
+            
+            .mc-btn {
+                font-size: 12px;
+                padding: 15px 25px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+                min-width: 280px;
+            }
+            
+            .letter-card {
+                padding: 30px 20px;
+            }
+            
+            .letter-title {
+                font-size: 2rem;
+            }
+            
+            .letter-body {
+                font-size: 1.1rem;
+            }
+            
+            .popup-box {
+                margin: 20px;
+                padding: 40px 25px;
+            }
+
+            .animated-envelope {
+                width: 280px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: MINECRAFT GAME -->
+    <div class="game-screen" id="gameScreen">
+        <!-- Clouds -->
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+        
+        <!-- Sun -->
+        <div class="sun"></div>
+        
+        <!-- Ground -->
+        <div class="ground" id="ground"></div>
+        
+        <!-- Particles -->
+        <div class="particles" id="particles"></div>
+        
+        <!-- Letter -->
+        <div class="minecraft-letter">
+            <div class="letter-envelope">
+                <div class="seal">S</div>
+            </div>
+        </div>
+        
+        <div class="sender-tag">
+            📨 <span>SANKAR</span> PATHIYECHE 📨
+        </div>
+        
+        <div class="open-text">✨ OPEN NOW? ✨</div>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="mc-btn yes-btn" onclick="openLetter()">✅ YES</button>
+            <button class="mc-btn no-btn" id="noBtn" onmouseover="runAway()" onclick="runAway()">❌ NO</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: LETTER ANIMATION -->
+    <div class="letter-screen" id="letterScreen">
+        <div class="stars-bg" id="starsBg"></div>
+        
+        <div class="letter-container">
+            <div class="animated-envelope" id="animatedEnvelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap" id="envelopeFlap"></div>
+                <div class="envelope-front"></div>
+                <div class="letter-paper" id="letterPaper">
+                    <h3>💌 From Sankar</h3>
+                    <p style="color: #666; font-size: 14px;">Click to read full letter...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: FULL LETTER -->
+    <div class="full-letter-screen" id="fullLetterScreen">
+        <!-- Hearts Background -->
+        <div class="hearts-bg" id="heartsBg"></div>
+        
+        <!-- Stars -->
+        <div class="stars-bg" id="starsBg2"></div>
+        
+        <div class="letter-content">
+            <div class="letter-header">
+                <div class="letter-icon">💌</div>
+                <h1 class="letter-title">Letter For You</h1>
+            </div>
+            
+            <div class="letter-card">
+                <div class="letter-line">
+                    <p class="greeting">Hii Miss / Madam 💕</p>
+                    
+                    <div class="letter-body">
+                        <p>
+                            আমি জানি আমি 12 টায় তোকে wish করতে পারি নি, but সত্যি বলতে আমি দুঃখিত না, কারণ আমি তোর life এ একটা দিন বা কিছু moment থাকতে বা wish করতে আসি নি, <span class="highlight-text">আমি তোর সাথে সারাজীবন থাকতে চাই</span>।
+                        </p>
+                        
+                        <p>
+                            আমি জানি হয়তো এটা possible কি না but সত্যি বলতে তুই যে আমার সাথে আছিস বা থাকিস এটাতেই আমি অনেক খুশি but আমার এই সব wish টুশ এটা এতটা important না but <span class="highlight-text">সব থেকে তুই important</span>।
+                        </p>
+                        
+                        <p>
+                            আমি চাই এইভাবে যাতে তুই আমার সাথে সারাজীবন থাকিস, আর তুই আমাকে অনেক বার support ও করেছিস, আমি চাই তুই এইভাবে আমাকে সারাজীবন support করে যা।
+                        </p>
+                        
+                        <p>
+                            বাড়িতে আমি কি করছি কোথায় আছি কিছু বলি না but <span class="highlight-text">তোকে আমি সব সত্যি কথা বলি</span> আর আমাকে বলতেও ভালো লাগে আর তোর সাথে থাকলে আমার ভালো লাগে, বাচ্চাদের মতো হয়ে যাই। আমাকে maturity দেখাতে হয় না।
+                        </p>
+                        
+                        <p>
+                            আর জানি মাঝে মধ্যে না জেনে অনেক কথা বলে ফেলি যেটাতে তোর খারাপ লাগে, but তবুও রাগ দেখালেও কোনো দিন ছেড়ে দিস না। <span class="highlight-text">Thank You 💕</span>
+                        </p>
+                        
+                        <p>
+                            আর জানি না পরে কি হবে but আমার life এ সত্যি এতো দিন একটা ভালো moment গেছে and আমি চাই আর পরের আসা year গুলো <span class="highlight-text">তোর সাথে থেকে</span> আমার moment গুলো ভালো করার আর happy থাকার।
+                        </p>
+                    </div>
+                    
+                    <div class="signature-section">
+                        <p>Your Best Friend,</p>
+                        <p class="signature-name">
+                            Sankar 
+                            <span class="heart-deco">💕</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="read-complete-btn" onclick="showPopup()">
+                ✅ Read Complete?
+            </button>
+        </div>
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <div class="popup-icon">📱💬</div>
+            <h2 class="popup-title">Thank You For Reading! 💕</h2>
+            <p class="popup-message">
+                আর <span class="whatsapp-icon">WhatsApp</span> এ reply করো - 
+                <br><br>
+                <strong>"আপনার এই year Sankar এর সাথে কেমন কেটেছে?"</strong>
+            </p>
+            <button class="popup-close" onclick="closePopup()">
+                💚 OK, I'll Reply!
+            </button>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // Generate Minecraft Ground
+        function generateGround() {
+            const ground = document.getElementById('ground');
+            const blockCount = Math.ceil(window.innerWidth / 50) * 6;
+            
+            for (let i = 0; i < blockCount; i++) {
+                const block = document.createElement('div');
+                block.className = 'grass-block';
+                ground.appendChild(block);
+            }
+        }
+        generateGround();
+
+        // Generate Particles
+        function generateParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#FFD700', '#FFA500', '#FF6B6B', '#4ECDC4', '#45B7D1'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(particle);
+            }
+        }
+        generateParticles();
+
+        // NO Button Run Away
+        let noClickCount = 0;
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const container = document.getElementById('buttonsContainer');
+            const containerRect = container.getBoundingClientRect();
+            
+            noClickCount++;
+            
+            // Make button run away
+            btn.classList.add('running');
+            
+            const maxX = containerRect.width - btn.offsetWidth - 20;
+            const maxY = 150;
+            
+            let newX, newY;
+            
+            // Different escape patterns
+            if (noClickCount % 3 === 0) {
+                // Jump to opposite side
+                newX = Math.random() > 0.5 ? 0 : maxX;
+                newY = Math.random() * maxY - 75;
+            } else {
+                // Random position
+                newX = Math.random() * maxX;
+                newY = (Math.random() * maxY) - 75;
+            }
+            
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+            
+            // Change button text after few attempts
+            if (noClickCount === 3) {
+                btn.innerHTML = '😤 NO!';
+            } else if (noClickCount === 5) {
+                btn.innerHTML = '🏃 CATCH ME!';
+            } else if (noClickCount === 7) {
+                btn.innerHTML = '😜 NEVER!';
+            } else if (noClickCount >= 10) {
+                btn.innerHTML = '💀 GIVE UP!';
+                btn.style.opacity = '0.5';
+            }
+        }
+
+        // Open Letter - Transition to Screen 2
+        function openLetter() {
+            const gameScreen = document.getElementById('gameScreen');
+            const letterScreen = document.getElementById('letterScreen');
+            
+            // Hide game screen
+            gameScreen.classList.add('hide');
+            
+            setTimeout(() => {
+                letterScreen.classList.add('show');
+                generateStars('starsBg');
+                
+                // Animate envelope opening
+                setTimeout(() => {
+                    document.getElementById('envelopeFlap').classList.add('open');
+                    
+                    setTimeout(() => {
+                        document.getElementById('letterPaper').classList.add('show');
+                        
+                        // Click to open full letter
+                        document.getElementById('letterPaper').onclick = showFullLetter;
+                        document.getElementById('animatedEnvelope').onclick = showFullLetter;
+                    }, 500);
+                }, 1000);
+            }, 500);
+        }
+
+        // Show Full Letter - Screen 3
+        function showFullLetter() {
+            const letterScreen = document.getElementById('letterScreen');
+            const fullLetterScreen = document.getElementById('fullLetterScreen');
+            
+            letterScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                letterScreen.classList.remove('show');
+                fullLetterScreen.classList.add('show');
+                generateStars('starsBg2');
+                generateFloatingHearts();
+            }, 500);
+        }
+
+        // Generate Stars
+        function generateStars(containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // Generate Floating Hearts
+        function generateFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['❤️', '💕', '💗', '💖', '💝', '💘', '🌹', '✨', '💫'];
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 10000);
+            }
+            
+            // Initial hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createHeart(), i * 200);
+            }
+            
+            // Continuous hearts
+            setInterval(createHeart, 800);
+        }
+
+        // Show Popup
+        function showPopup() {
+            const popup = document.getElementById('popupOverlay');
+            popup.classList.add('show');
+            startConfetti();
+        }
+
+        // Close Popup
+        function closePopup() {
+            const popup = document.getElementById('popupOverlay');
+            popup.classList.remove('show');
+        }
+
+        // Confetti Effect
+        function startConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const confettiPieces = [];
+            const colors = ['#ff6b9d', '#ffd700', '#4facfe', '#00f2fe', '#f093fb', '#f5576c', '#25D366'];
+            
+            class Confetti {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height - canvas.height;
+                    this.size = Math.random() * 10 + 5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.speedY = Math.random() * 3 + 2;
+                    this.speedX = Math.random() * 2 - 1;
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = Math.random() * 10 - 5;
+                }
+                
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.rotation += this.rotationSpeed;
+                    
+                    if (this.y > canvas.height) {
+                        this.y = -20;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation * Math.PI / 180);
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size/2);
+                    ctx.restore();
+                }
+            }
+            
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push(new Confetti());
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confettiPieces.forEach(piece => {
+                    piece.update();
+                    piece.draw();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+            
+            // Stop confetti after 5 seconds
+            setTimeout(() => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiPieces.length = 0;
+            }, 5000);
+        }
+
+        // Window resize handler
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
